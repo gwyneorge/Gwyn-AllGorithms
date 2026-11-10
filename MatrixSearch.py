@@ -1,4 +1,3 @@
-from enum import Enum
 
 '''
 Based on freecodecamp daily challenge 9/11/2026.
@@ -12,46 +11,53 @@ top to bottom
 bottom to top
 '''
 
-def find_word(matrix, word):
-    word_len = len(word)
-    matrix_len = len(matrix)
-    sub_matrix_len = len(matrix[0])
-    first_letter = word[0]
+import random
+import string
+import time
 
-    lol = []
+DIRECTIONS = [(0, 1), (0, -1), (1, 0), (-1, 0)]  # add diagonals here: (1, 1), (1, -1), (-1, 1), (-1, -1)
 
-    for index, sub_matrix in enumerate(matrix):
-        for sub_index, letter in enumerate(sub_matrix):
-            if letter == first_letter:
-                lol.append({
-                    'row': index,
-                    'column': sub_index,
-                    'letter': letter
-                })
+def make_matrix(rows, cols, word, seed=42):
+    random.seed(seed)
+    matrix = [[random.choice(string.ascii_lowercase) for _ in range(cols)] for _ in range(rows)]
 
-    for value in lol:
-        row = value['row']
-        col = value['column']
+    # plant the word at a random spot in a random direction
+    dr, dc = random.choice(DIRECTIONS)
+    n = len(word)
+    while True:
+        r, c = random.randrange(rows), random.randrange(cols)
+        er, ec = r + dr * (n - 1), c + dc * (n - 1)
+        if 0 <= er < rows and 0 <= ec < cols:
+            break
+    for i, ch in enumerate(word):
+        matrix[r + dr * i][c + dc * i] = ch
 
-        # True when the word fits in that direction
-        left_to_right = col + word_len <= sub_matrix_len
-        right_to_left = col - word_len + 1 >= 0
-        top_to_bottom = row + word_len <= matrix_len
-        bottom_to_top = row - word_len + 1 >= 0
+    return matrix, [[r, c], [er, ec]]
 
-        if left_to_right and all(matrix[row][col + i] == word[i] for i in range(word_len)):
-            return [[row, col], [row, col + word_len - 1]]
+def find_word( matrix, word):
+    rows, cols, n = len(matrix), len(matrix[0]), len(word)
+    first, last = word[0], word[-1]
 
-        if right_to_left and all(matrix[row][col - i] == word[i] for i in range(word_len)):
-            return [[row, col], [row, col - word_len + 1]]
-
-        if top_to_bottom and all(matrix[row + i][col] == word[i] for i in range(word_len)):
-            return [[row, col], [row + word_len - 1, col]]
-
-        if bottom_to_top and all(matrix[row - i][col] == word[i] for i in range(word_len)):
-            return [[row, col], [row - word_len + 1, col]]
+    for r in range(rows):
+        for c in range(cols):
+            if matrix[r][c] != first:
+                continue
+            for dr, dc in DIRECTIONS:
+                er, ec = r + dr * (n - 1), c + dc * (n - 1)
+                if not (0 <= er < rows and 0 <= ec < cols):  # fits?
+                    continue
+                if matrix[er][ec] != last:  # cheap reject
+                    continue
+                if all(matrix[r + dr * i][c + dc * i] == word[i] for i in range(n)):
+                    return [[r, c], [er, ec]]
     return 'Word Not Found In Matrix'
-
+#
+# matrix, expected = make_matrix(1000, 1000, "scalable")
+# print(find_word(matrix, "scalable"))
+# print(expected)
+# t = time.perf_counter()
+# find_word(matrix, "scalable")
+# print(f"{time.perf_counter() - t:.3f}s")
 
 print(find_word(
     [
