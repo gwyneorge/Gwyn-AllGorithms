@@ -1,6 +1,6 @@
 # Partition function
 def partition(arr, low, high):
-    # print('4',low,high)
+    print('4',low,high)
     # Choose the pivot
     pivot = arr[high]
     
@@ -23,17 +23,17 @@ def partition(arr, low, high):
 
 # Swap function
 def swap(arr, i, j):
-    # print('wtf',i,j)
+    print('wtf',i,j)
     arr[i], arr[j] = arr[j], arr[i]
 
 # The QuickSort function implementation
 def quickSort(arr, low, high):
-    # print('1',low, high)
+    print('1',low, high)
     if low < high:
         
         # pi is the partition return index of pivot
         pi = partition(arr, low, high)
-        # print('2',pi)
+        print('2',pi)
         
         # Recursion calls for smaller elements
         # and greater or equals elements
