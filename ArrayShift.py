@@ -4,7 +4,7 @@ A positive integer shifts the array to the left.
 A negative integer shifts the array to the right.
 The shift wraps around the array.
 '''
-def shift_array_v1(arr, n):
+def shift_array_v1(arr: list, n: int)->list:
     last_index = len(arr)-1
     x = 0
     while x != n:
@@ -18,13 +18,13 @@ def shift_array_v1(arr, n):
             x-=1
     return arr
 
-def shift_array_v2(arr, n):
+def shift_array_v2(arr: list, n: int)->list:
     if not arr:
         return arr
     n %= len(arr) # returns a non-negative result for negative n
     return arr[n:] + arr[:n]
 
-def shift_array_v3(arr, n):
+def shift_array_v3(arr: list, n: int)->list:
     from collections import deque
     d = deque(arr)
     d.rotate(-n)
