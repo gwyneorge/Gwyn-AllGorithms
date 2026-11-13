@@ -5,15 +5,15 @@ A negative integer shifts the array to the right.
 The shift wraps around the array.
 '''
 def shift_array(arr, n):
-    array_legth = len(arr)-1
+    last_index = len(arr)-1
     x = 0
     while x != n:
         if n > 0:
             element = arr.pop(0)
-            arr.insert(array_legth,element)
+            arr.insert(last_index,element)
             x+=1
         elif n < 0:
-            element = arr.pop(array_legth)
+            element = arr.pop(last_index)
             arr.insert(0,element)
             x-=1
     return arr
