@@ -1,4 +1,3 @@
-
 '''
 Based on freecodecamp daily challenge 9/11/2026.
 The word is considered to always exist.
@@ -10,14 +9,13 @@ right to left
 top to bottom
 bottom to top
 '''
-
 import random
 import string
 import time
 
 DIRECTIONS = [(0, 1), (0, -1), (1, 0), (-1, 0)]  # add diagonals here: (1, 1), (1, -1), (-1, 1), (-1, -1)
 
-def make_matrix(rows, cols, word, seed=42):
+def make_matrix(rows: int, cols: int, word: str, seed: int=42)->list:
     random.seed(seed)
     matrix = [[random.choice(string.ascii_lowercase) for _ in range(cols)] for _ in range(rows)]
 
@@ -34,7 +32,7 @@ def make_matrix(rows, cols, word, seed=42):
 
     return matrix, [[r, c], [er, ec]]
 
-def find_word( matrix, word):
+def find_word(matrix: list, word: str)->list|str:
     rows, cols, n = len(matrix), len(matrix[0]), len(word)
     first, last = word[0], word[-1]
 
