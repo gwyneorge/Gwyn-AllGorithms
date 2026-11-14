@@ -19,6 +19,15 @@ def days_until_weekend(date_string):
 
     return f'{result} until the weekend.'
 
+def days_until_weekend_v2(date_string: str) -> str:
+    weekday = datetime.date.fromisoformat(date_string).weekday()  # Mon=0 ... Sun=6
+
+    if weekday >= 5:
+        return "It's the weekend!"
+
+    days = 5 - weekday
+    return f"{days} day{'s' if days != 1 else ''} until the weekend."
+
 print(days_until_weekend("2025-11-14")) # should return "1 day until the weekend.".
 print(days_until_weekend("2025-01-01")) # should return "3 days until the weekend.".
 print(days_until_weekend("2025-12-06")) # should return "It's the weekend!".
