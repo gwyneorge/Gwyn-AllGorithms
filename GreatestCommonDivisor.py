@@ -1,10 +1,13 @@
 def gcd(x, y):
+    biggest_number = x if x > y else y
+    number = 1
+    for i in range(2,biggest_number+1):
+        if x % i == 0 and y % i == 0:
+            number = i
+    return number
 
-    return x
-
-
-gcd(4, 6) # 2
-gcd(20, 15) # 5
-gcd(13, 17) # 1
-gcd(654, 456) # 6
-gcd(3456, 4320) # 864
+print(gcd(4, 6)) # 2
+print(gcd(20, 15)) # 5
+print(gcd(13, 17)) # 1
+print(gcd(654, 456)) # 6
+print(gcd(3456, 4320)) # 864
