@@ -1,4 +1,12 @@
-def gcd(x, y):
+def gcd_v1(x:int, y:int)->int:
+    biggest_number = x if x > y else y
+    number = 1
+    for i in range(2,biggest_number+1):
+        if x % i == 0 and y % i == 0:
+            number = i
+    return number
+
+def gcd(x:int, y:int)->int:
     biggest_number = x if x > y else y
     number = 1
     for i in range(2,biggest_number+1):
