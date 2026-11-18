@@ -5,7 +5,7 @@ def one_hundred(chars: str) -> str:
         chars = chars + chars
         to_100 = 100 - len(chars)
 
-    if(len(chars) > 100):
+    if len(chars) > 100:
         over_100 = len(chars)-100
         chars = chars[:-over_100]
 
