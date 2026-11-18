@@ -1,4 +1,4 @@
-def one_hundred(chars):
+def one_hundred(chars: str) -> str:
     to_100 = 100 - len(chars)
 
     while to_100 > 0:
