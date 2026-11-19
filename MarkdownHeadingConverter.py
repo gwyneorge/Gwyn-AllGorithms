@@ -6,8 +6,6 @@ def convert(heading):
 
     return f'<h{number_of_headings}>'+heading.lstrip('#').lstrip()+f'</h{number_of_headings}>'
 
-print(convert("# My heading"))
-
 print(convert("# My level 1 heading")) # should return "<h1>My level 1 heading</h1>".
 print(convert("My heading")) # should return "Invalid format".
 print(convert("##### My level 5 heading")) # should return "<h5>My level 5 heading</h5>".
