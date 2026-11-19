@@ -1,4 +1,4 @@
-def convert(heading):
+def convert(heading: str) -> str:
     heading=heading.lstrip()
     number_of_headings = len(heading) - len(heading.lstrip('#'))
     if number_of_headings > 6 or heading.lstrip('#').startswith(' ') == False:
