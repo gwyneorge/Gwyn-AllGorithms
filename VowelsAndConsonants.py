@@ -1,5 +1,5 @@
+VOWELS = ['a','e','i','o','u']
 def count(s):
-    VOWELS = ['a','e','i','o','u']
     vowels_count = 0
     consonants_count = 0
     for letter in s:
