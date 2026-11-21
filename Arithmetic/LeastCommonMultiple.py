@@ -1,7 +1,10 @@
-def lcm(a, b):
-
-    return a
-
+def lcm(a: int, b: int) -> int:
+    greater = max(a, b)
+    smallest = min(a, b)
+    for i in range(greater, a*b+1, greater):
+        if i % smallest == 0:
+            return i
+    return 0
 
 print(lcm(4, 6) == 12 )
 print(lcm(9, 6) == 18 )
