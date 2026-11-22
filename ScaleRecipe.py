@@ -13,7 +13,7 @@ def format_number(value: float) -> str:
         return str(int(value))
     return f"{value:.2f}".rstrip("0").rstrip(".")
 
-def scale_recipe(ingredients, scale):
+def scale_recipe(ingredients: list, scale: float|int)-> list:
     scaled = []
     for ingredient in ingredients:
         match = re.match(r"\d+(?:\.\d+)?", ingredient)
