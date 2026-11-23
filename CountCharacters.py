@@ -1,5 +1,5 @@
 import re
-def count_characters(sentence):
+def count_characters(sentence: str) -> list:
     cleaned = re.sub('[^a-z]', '', sentence.lower())
     counts = {}
     for char in sorted(cleaned):
