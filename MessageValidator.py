@@ -1,5 +1,4 @@
-def is_valid_message(message, validation):
-
+def is_valid_message(message: str, validation: str)->bool:
     parsed = ''
     for m in message.split(' '):
         parsed += m[:1]
