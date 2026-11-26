@@ -1,6 +1,17 @@
 def is_fizz_buzz(sequence):
+    for index, element in enumerate(sequence, start=1):
+        if index % 15 == 0:
+            expected = "FizzBuzz"
+        elif index % 3 == 0:
+            expected = "Fizz"
+        elif index % 5 == 0:
+            expected = "Buzz"
+        else:
+            expected = index
 
-    return sequence
+        if element != expected:
+            return False
+    return True
 
 
 print(is_fizz_buzz([1, 2, "Fizz", 4]))
