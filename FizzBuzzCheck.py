@@ -1,4 +1,4 @@
-def is_fizz_buzz(sequence: list)->bool:
+def is_fizz_buzz(sequence):
     for index, element in enumerate(sequence, start=1):
         if index % 15 == 0:
             expected = "FizzBuzz"
