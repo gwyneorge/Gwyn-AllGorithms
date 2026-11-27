@@ -1,11 +1,18 @@
-import datetime
+import datetime as dt
 
 def calculate_age(birthday):
+    check = dt.datetime.strptime('2025-11-27','%Y-%m-%d')
+    birthday = dt.datetime.strptime(birthday,'%Y-%m-%d')
 
+    if birthday > check:
+        years = 0
+    else:
+        years = ( check.year - birthday.year - ((check.month, check.day) < (birthday.month, birthday.day)))
 
-    return birthday
+    return years
 
-
+print(calculate_age("2026-11-20"))
+# should return 0.
 print(calculate_age("2000-11-20"))
 # should return 25.
 print(calculate_age("2000-12-01"))
