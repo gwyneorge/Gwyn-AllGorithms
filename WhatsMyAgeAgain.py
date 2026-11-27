@@ -1,6 +1,6 @@
 import datetime as dt
 
-def calculate_age(birthday):
+def calculate_age(birthday: str)->int:
     check = dt.datetime.strptime('2025-11-27','%Y-%m-%d')
     birthday = dt.datetime.strptime(birthday,'%Y-%m-%d')
 
