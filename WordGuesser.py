@@ -1,5 +1,4 @@
-from collections import Counter
-from collections import defaultdict
+from collections import Counter, defaultdict
 import re
 
 def raise_error(message: str)->None:
@@ -16,27 +15,30 @@ def compare(word: str, guess: str)-> str:
     elif not check(guess):
         raise_error("Guess should only consist of uppercase A-Z")
 
-    list_w,list_g,length = list(word), list(guess),len(word)
-    results = ''
+    list_w, list_g, length = list(word), list(guess), len(word)
+    results = ['0'] * length
     secret_letter_counter = {k: v for k, v in Counter(list_w).items()}
     guess_letter_tracker = defaultdict(int)
 
     for i in range(length):
-        guess_letter_tracker[list_g[i]] += 1
+        if list_w[i] == list_g[i]:
+            results[i] = '2'
+            guess_letter_tracker[list_g[i]] += 1
 
-        if guess_letter_tracker[list_g[i]] > secret_letter_counter[list_w[i]]:
-            letter = '0'
-        elif list_w[i] == list_g[i]:
-            letter = '2'
-        else:
-            if list_g[i] in list_w:
-                letter = '1'
-            else:
-                letter = '0'
+    for i in range(length):
+        if results[i] != '2':
+            letter_g = list_g[i]
+            if letter_g in secret_letter_counter and guess_letter_tracker[letter_g] < secret_letter_counter[letter_g]:
+                results[i] = '1'
+                guess_letter_tracker[letter_g] += 1
 
-        results = results + letter
-    return results
+    return ''.join(results)
 
 
 print(compare("NICE","NICK")) # 2220
 print(compare("APPLE", "POPPA")) #should return "10201
+print(compare("REACT", "TRACE")) #should return "11221".
+print(compare("DEBUGS", "PYTHON")) #should return "000000".
+print(compare("JAVASCRIPT", "TYPESCRIPT")) #should return "0000222222".
+print(compare("ORANGE", "ROUNDS")) #should return "110200".
+print(compare("WIRELESS", "ETHERNET")) #should return "10021000".
