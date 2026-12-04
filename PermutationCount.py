@@ -1,9 +1,8 @@
+from itertools import permutations
 def count_permutations(s):
-    s = s.lower()
+    perms = [''.join(p) for p in permutations(s)]
 
-    return s
-
-
+    return len(set(perms))
 
 print(count_permutations("abb"))
 # should return 3.
