@@ -15,9 +15,19 @@ def count_permutations_no_itertools(a, size, permutations: list):
             a[0], a[size-1] = a[size-1], a[0]
         else:
             a[i], a[size-1] = a[size-1], a[i]
-    return set(permutations)
+    return len(set(permutations))
 
-print((count_permutations_no_itertools(list("abb"),len("abb"), [])))
+print((count_permutations_no_itertools(list("abb"),len("abb"), []))
+
+from collections import Counter
+import math
+
+
+def count_permutations_useing_math(s: str) -> int:
+    total = math.factorial(len(s))
+    for count in Counter(s).values():
+        total //= math.factorial(count)
+    return total
 
 print(count_permutations("abb"))
 # should return 3.
