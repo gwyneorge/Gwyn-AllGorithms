@@ -20,7 +20,7 @@ def count_permutations_no_itertools(a, size, permutations: list):
             a[i], a[size-1] = a[size-1], a[i]
     return len(set(permutations))
 
-print((count_permutations_no_itertools(list("abb"),len("abb"), []))
+print((count_permutations_no_itertools(list("abb"),len("abb"), [])))
 
 def count_permutations_useing_math(s: str) -> int:
     total = math.factorial(len(s))
