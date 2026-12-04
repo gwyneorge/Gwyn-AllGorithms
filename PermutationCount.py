@@ -8,17 +8,17 @@ def count_permutations(s):
     return len(set(perms))
 
 
-def count_permutations_no_itertools(a, size, permutations: list):
+def count_permutations_no_itertools(a, size, permutat: list):
     if size == 1:
-        permutations.append(''.join(a))
+        permutat.append(''.join(a))
         return None
     for i in range(size):
-        count_permutations_no_itertools(a, size - 1, permutations)
+        count_permutations_no_itertools(a, size - 1, permutat)
         if size % 2 == 1:
             a[0], a[size-1] = a[size-1], a[0]
         else:
             a[i], a[size-1] = a[size-1], a[i]
-    return len(set(permutations))
+    return len(set(permutat))
 
 print((count_permutations_no_itertools(list("abb"),len("abb"), [])))
 
