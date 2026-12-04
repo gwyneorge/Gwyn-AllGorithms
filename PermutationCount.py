@@ -4,6 +4,21 @@ def count_permutations(s):
 
     return len(set(perms))
 
+
+def count_permutations_no_itertools(a, size, permutations: list):
+    if size == 1:
+        permutations.append(''.join(a))
+        return None
+    for i in range(size):
+        count_permutations_no_itertools(a, size - 1, permutations)
+        if size % 2 == 1:
+            a[0], a[size-1] = a[size-1], a[0]
+        else:
+            a[i], a[size-1] = a[size-1], a[i]
+    return set(permutations)
+
+print((count_permutations_no_itertools(list("abb"),len("abb"), [])))
+
 print(count_permutations("abb"))
 # should return 3.
 print(count_permutations("abc"))
