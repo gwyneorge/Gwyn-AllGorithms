@@ -1,4 +1,7 @@
 from itertools import permutations
+from collections import Counter
+import math
+
 def count_permutations(s):
     perms = [''.join(p) for p in permutations(s)]
 
@@ -18,10 +21,6 @@ def count_permutations_no_itertools(a, size, permutations: list):
     return len(set(permutations))
 
 print((count_permutations_no_itertools(list("abb"),len("abb"), []))
-
-from collections import Counter
-import math
-
 
 def count_permutations_useing_math(s: str) -> int:
     total = math.factorial(len(s))
