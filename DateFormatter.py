@@ -30,6 +30,7 @@ import re
 
 def format_date(date_string):
     match = re.fullmatch(r"(.+,\s*)(\d{3})", date_string)
+    # re is needed because the year needs to be 4 chars. This fix would break the test case in free code camp thought
     if match:
         date_string = match.group(1) + "0" + match.group(2)
 
