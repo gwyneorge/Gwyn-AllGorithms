@@ -1,3 +1,5 @@
+"""
+with out datetime
 MONTHS = {
     "January": 1,
     "February": 2,
@@ -21,6 +23,17 @@ def format_date(date_string):
     month, day = date.split(" ")
 
     return f"{year}-{format_number(MONTHS[month])}-{format_number(int(day))}"
+"""
+
+import datetime as dt
+import re
+
+def format_date(date_string):
+    match = re.fullmatch(r"(.+,\s*)(\d{3})", date_string)
+    if match:
+        date_string = match.group(1) + "0" + match.group(2)
+
+    return dt.datetime.strftime(dt.datetime.strptime(date_string, "%B %d, %Y"),"%Y-%m-%d")
 
 
 
