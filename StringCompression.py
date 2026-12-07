@@ -1,0 +1,29 @@
+def compress_string(sentence):
+    split_sentence = sentence.split(" ")
+    seem = {}
+    compressed_string = ''
+
+    for word in split_sentence:
+        if word in seem:
+            seem[word] += 1
+        else:
+            seem[word] = 1
+
+    for key, value in seem.items():
+        if value > 1:
+            compressed_string += f" {key}({value})"
+        else:
+            compressed_string += f" {key}"
+
+    return compressed_string.strip()
+
+
+
+print(compress_string("yes yes yes please"))
+# # should return "yes(3) please".
+print(compress_string("I have have have apples"))
+# # should return "I have(3) apples".
+print(compress_string("one one three and to the the the the"))
+# # should return "one(2) three and to the(4)".
+print(compress_string("route route route route route route tee tee tee tee tee tee"))
+# # should return "route(6) tee(6)".
