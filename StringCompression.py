@@ -1,21 +1,34 @@
-def compress_string(sentence):
-    split_sentence = sentence.split(" ")
-    seem = {}
-    compressed_string = ''
+from collections import Counter
 
-    for word in split_sentence:
-        if word in seem:
-            seem[word] += 1
-        else:
-            seem[word] = 1
 
-    for key, value in seem.items():
-        if value > 1:
-            compressed_string += f" {key}({value})"
-        else:
-            compressed_string += f" {key}"
+def compress_string(sentence: str) -> str:
+    if not sentence:
+        return ""
 
-    return compressed_string.strip()
+    counts = Counter(sentence.split(" "))
+    return " ".join(
+        f"{word}({count})" if count > 1 else word
+        for word, count in counts.items()
+    )
+
+# def compress_string(sentence):
+#     split_sentence = sentence.split(" ")
+#     seem = {}
+#     compressed_string = ''
+#
+#     for word in split_sentence:
+#         if word in seem:
+#             seem[word] += 1
+#         else:
+#             seem[word] = 1
+#
+#     for key, value in seem.items():
+#         if value > 1:
+#             compressed_string += f" {key}({value})"
+#         else:
+#             compressed_string += f" {key}"
+#
+#     return compressed_string.strip()
 
 
 
