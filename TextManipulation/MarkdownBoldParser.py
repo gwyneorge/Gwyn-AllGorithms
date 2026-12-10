@@ -27,6 +27,10 @@ def parse_bold(markdown):
             return_text += word
     return return_text
 
+def parse_bold_v2(markdown):
+    # regex substitution with a backreference
+    return re.sub(r"(\*\*|__)(\S(?:.*?\S)?)\1", r"<b>\2</b>", markdown)
+
 print(parse_bold("**This is bold**"))
 # should return "<b>This is bold</b>".
 print(parse_bold("__This is also bold__"))
