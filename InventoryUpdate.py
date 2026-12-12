@@ -22,7 +22,7 @@ all arrays follow the same structure: array: [[quantity: int, "item": string], .
 
 """
 
-def update_inventory(inventory, shipment):
+def update_inventory(inventory:list[list], shipment:list[list])->list[list]:
     new_inventory = []
     index_to_remove = None
     for item in inventory:
