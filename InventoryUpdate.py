@@ -23,8 +23,23 @@ all arrays follow the same structure: array: [[quantity: int, "item": string], .
 """
 
 def update_inventory(inventory, shipment):
+    new_inventory = []
+    index_to_remove = None
+    for item in inventory:
+        for index,item2 in enumerate(shipment):
+            if item[1] == item2[1]:
+                new_inventory.append([item[0] + item2[0], item[1]])
+                index_to_remove = index
 
-    return inventory
+        if index_to_remove is not None:
+            del shipment[index_to_remove]
+            index_to_remove = None
+        else:
+            new_inventory.append([item[0], item[1]])
+
+    new_inventory.extend(shipment)
+
+    return new_inventory
 
 print(update_inventory([[2, "apples"], [5, "bananas"]], [[1, "apples"], [3, "bananas"]]))
 # should return [[3, "apples"], [8, "bananas"]].
