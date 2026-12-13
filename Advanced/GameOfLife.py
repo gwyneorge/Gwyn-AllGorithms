@@ -31,8 +31,8 @@ For instance, [0][0] stays dead (2 live neighbors),
 [0][2] dies (3 live neighbors), and so on.
 
 
-3 live += 1 live
-2-3 = survives
+3 neighbors alive += 1 dead cell back to life
+2-3 neighbors alive = cell survives
 """
 
 def game_of_life(grid):
