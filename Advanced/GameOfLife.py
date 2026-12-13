@@ -38,22 +38,44 @@ alive cell + alive neighbors < 3 = kill cell
 """
 
 
-def game_of_life(grid):
+def game_of_life(grid:list[list])->list[list]:
 
-    return grid
+    upgraded_matrix = []
+
+    lines_len = len(grid) - 1
+    columns_len = len(grid[0]) - 1
+
+    side = False
+    corner = False
+    center = False
+
+    # navigate matrix
+    for line_index,line in enumerate(grid):
+        for cell_index,cell in enumerate(line):
+            if (line_index == 0 or line_index == lines_len) and (cell_index == 0 or cell_index == columns_len):
+                corner = True
+            elif (line_index == 0 or line_index == lines_len) ^ (cell_index == 0 or cell_index == columns_len):
+                side = True
+            else:
+                center = True
+
+
+
+    return upgraded_matrix
 
 
 print(game_of_life(
     [
-        [0, 1, 0],
-        [0, 1, 1],
-        [1, 1, 0]
+        [0.3, 157, 0.3],
+        [0.4, 1, 155],
+        [13, 156, 0.3]
     ]))
 # should return [
 # [0, 1, 1],
 # [0, 0, 1],
 # [1, 1, 1]
 # ].
+"""
 print(game_of_life(
     [
         [1, 1, 0, 0],
@@ -91,3 +113,4 @@ print(game_of_life(
 # [1, 0, 0, 1],
 # [0, 1, 1, 0]
 # ].
+"""
