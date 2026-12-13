@@ -30,10 +30,13 @@ For instance, [0][0] stays dead (2 live neighbors),
 [0][1] stays alive (2 live neighbors),
 [0][2] dies (3 live neighbors), and so on.
 
-
-3 neighbors alive += 1 dead cell back to life
-2-3 neighbors alive = cell survives
+Tldr:
+dead cell + 3 neighbors alive = revive cell
+alive cell + alive neighbors < 2 = kill cell
+alive cell + alive neighbors === 2 or 3 = keep cell alivce
+alive cell + alive neighbors < 3 = kill cell
 """
+
 
 def game_of_life(grid):
 
