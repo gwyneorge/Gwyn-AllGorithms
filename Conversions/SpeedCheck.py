@@ -1,17 +1,18 @@
 def speed_check(speed_mph, speed_limit_kph):
+    speed_kmh = speed_mph * 1.609344
 
-    return speed_mph
+    check =''
+
+    if speed_kmh > speed_limit_kph+5:
+        check = "Ticket"
+    elif speed_kmh <= speed_limit_kph:
+        check = "Not Speeding"
+    elif speed_kmh <= speed_limit_kph+5:
+        check = "Warning"
+
+    return check
 
 
-"""
-Given the speed you are traveling in miles per hour (MPH), and a speed limit in kilometers per hour (KPH), determine whether you are speeding and if you will get a warning or a ticket.
-
-    1 mile equals 1.60934 kilometers.
-    If you are traveling less than or equal to the speed limit, return "Not Speeding".
-    If you are traveling 5 KPH or less over the speed limit, return "Warning".
-    If you are traveling more than 5 KPH over the speed limit, return "Ticket".
-
-"""
 print(speed_check(30, 70))
 # should return "Not Speeding".
 print(speed_check(40, 60))
