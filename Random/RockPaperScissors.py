@@ -1,22 +1,14 @@
-"""
-Rock, Paper, Scissors
-
-Given two strings, the first representing Player 1 and the second representing Player 2, determine the winner of a match of Rock, Paper, Scissors.
-
-    The input strings will always be "Rock", "Paper", or "Scissors".
-    "Rock" beats "Scissors".
-    "Paper" beats "Rock".
-    "Scissors" beats "Paper".
-
-Return:
-
-    "Player 1 wins" if Player 1 wins.
-    "Player 2 wins" if Player 2 wins.
-    "Tie" if both players choose the same option.
-"""
 def rock_paper_scissors(player1, player2):
-
-    return player1
+    moves = ("rock", "paper", "scissors")
+    if player1.lower() not in moves or player2.lower() not in moves:
+        return "invalid move"
+    match (player1.lower(), player2.lower()):
+        case _ if player1 == player2:
+            return "Tie"
+        case ("rock", "scissors") | ("paper", "rock") | ("scissors", "paper"):
+            return "Player 1 wins"
+        case _:
+            return "Player 2 wins"
 
 print(rock_paper_scissors("Rock", "Rock"))
 # should return "Tie".
